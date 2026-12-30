@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rateguard.kinhku.workers.dev/sitemap.xml

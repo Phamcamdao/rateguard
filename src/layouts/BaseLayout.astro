@@ -1,0 +1,137 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+}
+
+const { title, description, canonicalPath = '/' } = Astro.props;
+const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? 'https://rateguard.kinhku.workers.dev';
+const canonicalUrl = `${siteUrl}${canonicalPath}`;
+
+const navLinks = [
+  { href: '/', label: 'Rate Calculator' },
+  { href: '/upwork-fee-calculator', label: 'Upwork' },
+  { href: '/fiverr-fee-calculator', label: 'Fiverr' },
+  { href: '/scope-creep-calculator', label: 'Scope Creep' },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'RateGuard',
+  url: canonicalUrl,
+  description,
+  applicationCategory: 'FinanceApplication',
+  operatingSystem: 'Any',
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD',
+  },
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body class="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+    <header class="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur-md">
+      <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
+        <a href="/" class="flex items-center gap-2.5 text-slate-900 font-bold tracking-tight">
+          <img src="/favicon.svg" alt="RateGuard logo" class="h-7 w-7" width="28" height="28" />
+          <span class="text-lg">Rate<span class="text-emerald-600">Guard</span></span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden items-center gap-1 md:flex">
+          {
+            navLinks.map((link) => {
+              const isActive = canonicalPath === link.href;
+              return (
+                <a
+                  href={link.href}
+                  class={`rounded-lg px-3 py-1.5 text-sm font-medium transition ${
+                    isActive
+                      ? 'bg-emerald-50 text-emerald-700 font-semibold'
+                      : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                  }`}
+                >
+                  {link.label}
+                </a>
+              );
+            })
+          }
+        </nav>
+
+        <div class="hidden items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700 sm:inline-flex">
+          <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+          100% Client-Side • Free
+        </div>
+      </div>
+
+      <!-- Mobile Nav -->
+      <nav
+        aria-label="Mobile navigation"
+        class="flex gap-1 overflow-x-auto border-t border-slate-200 px-4 py-2 md:hidden"
+      >
+        {
+          navLinks.map((link) => {
+            const isActive = canonicalPath === link.href;
+            return (
+              <a
+                href={link.href}
+                class={`shrink-0 rounded-md px-3 py-1 text-xs font-medium ${
+                  isActive
+                    ? 'bg-emerald-50 text-emerald-700 font-semibold'
+                    : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                {link.label}
+              </a>
+            );
+          })
+        }
+      </nav>
+    </header>
+
+    <main class="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 sm:py-10">
+      <slot />
+    </main>
+
+    <footer class="border-t border-slate-200 bg-white py-8 text-xs text-slate-500">
+      <div class="mx-auto flex max-w-6xl flex-col gap-4 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <div>
+          <span class="font-semibold text-slate-800">RateGuard</span> — Free freelance pricing,
+          scope-creep simulator &amp; instant PDF quote tool. All calculations run 100% locally in
+          your browser.
+        </div>
+        <div class="flex flex-wrap gap-4">
+          <a href="/" class="hover:text-slate-900">Rate Calculator</a>
+          <a href="/upwork-fee-calculator" class="hover:text-slate-900">Upwork Fees</a>
+          <a href="/fiverr-fee-calculator" class="hover:text-slate-900">Fiverr Fees</a>
+          <a href="/scope-creep-calculator" class="hover:text-slate-900">Scope Creep</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import RateGuardApp from '../components/RateGuardApp';
+---
+
+<BaseLayout
+  title="RateGuard — Freelance Hourly Rate Calculator, Scope Creep Simulator & Quote PDF"
+  description="Calculate your true freelance hourly rate after self-employment taxes, platform fees, and unbilled admin hours. Simulate scope creep damage and export a free Quote PDF."
+  canonicalPath="/"
+>
+  <section class="mb-8">
+    <h1 class="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+      Stop Undercharging. Know Your <span class="text-emerald-600">Real Freelance Rate</span>.
+    </h1>
+    <p class="mt-3 max-w-3xl text-base text-slate-600">
+      Most freelancers divide their target salary by 2,080 hours and accidentally work for half their
+      worth. Calculate your true reverse gross-up rate, test how much unpaid revisions cost you, and
+      download a clean Quote PDF with a built-in scope protection clause.
+    </p>
+  </section>
+
+  <RateGuardApp client:load initialTab="rate" />
+
+  <section class="mt-14 grid gap-6 border-t border-slate-200 pt-10 md:grid-cols-3">
+    <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+      <h2 class="text-base font-bold text-slate-900">1. The &ldquo;Double-Dip&rdquo; Math Trap</h2>
+      <p class="mt-2 text-sm leading-relaxed text-slate-600">
+        Platform fees (like Upwork 10% or Fiverr 20%) are deducted off the top <em>before</em> you
+        pay self-employment and income taxes. Adding 20% + 30% = 50% underestimates how much you
+        must charge. RateGuard uses compound reverse gross-up math so your take-home stays intact.
+      </p>
+    </article>
+
+    <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+      <h2 class="text-base font-bold text-slate-900">2. You Don&apos;t Bill 40 Hours a Week</h2>
+      <p class="mt-2 text-sm leading-relaxed text-slate-600">
+        Solo freelancers spend 35–50% of their workweek on sales calls, proposals, bookkeeping, and
+        learning. Pricing your business around 20–25 real billable hours/week prevents burnout and
+        keeps your bank account healthy during slow months.
+      </p>
+    </article>
+
+    <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+      <h2 class="text-base font-bold text-slate-900">3. Protect Fixed Quotes Against Scope Creep</h2>
+      <p class="mt-2 text-sm leading-relaxed text-slate-600">
+        Five &ldquo;quick tweaks&rdquo; on a fixed-price project can cut your effective hourly rate
+        in half. Always include a written revision cap and hourly Change-Order rate directly inside
+        your project quote PDF before starting work.
+      </p>
+    </article>
+  </section>
+</BaseLayout>

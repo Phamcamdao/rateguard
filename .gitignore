@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.astro/
+
+# Cloudflare Wrangler
+.wrangler/
+.dev.vars*
+
+# Environment & OS
+.env
+.env.*
+.DS_Store
+Thumbs.db
